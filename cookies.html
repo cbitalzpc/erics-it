@@ -2,8 +2,6 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <!-- Cookiebot consent banner: must be the first script on the page -->
-    <script id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid="69c9acfb-6a26-4475-9741-06ea6ef12f8a" type="text/javascript"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cookie Policy — Eric's IT LLC</title>
     <link rel="icon" href="erc.png">
@@ -36,7 +34,7 @@
         a { color: var(--blue-bright); }
         .btn { display: inline-block; margin-top: 1rem; background: var(--blue); color: #fff; border: none; border-radius: 10px; padding: .7rem 1.2rem; font: inherit; font-weight: 600; cursor: pointer; }
         .declaration { margin-top: 1rem; padding: 1.25rem; border: 1px solid var(--border); border-radius: 14px; background: var(--panel); overflow-x: auto; }
-        /* Keep Cookiebot's generated tables readable in both themes */
+        /* Storage table */
         .declaration, .declaration * { color: var(--text) !important; }
         .declaration a { color: var(--blue-bright) !important; }
         .declaration table { width: 100%; border-collapse: collapse; font-size: .85rem; }
@@ -54,24 +52,28 @@
 
     <main>
         <h1>Cookie Policy</h1>
-        <p>This page explains the cookies and similar technologies (such as browser local storage) used on erics-it.com, and lets you change or withdraw your consent at any time.</p>
+        <p>This page explains the cookies and similar technologies (such as browser local storage) used on erics-it.com.</p>
 
         <h2>How we use cookies</h2>
         <ul>
-            <li><strong>Necessary:</strong> remembering your cookie choice, and keeping your live chat conversation connected if you use the chat. Our chat only stores an ID in your browser after you start a conversation.</li>
+            <li><strong>Strictly necessary only:</strong> if you open our live chat, your browser stores a chat ID so your conversation stays connected. Nothing is stored if you don't use the chat.</li>
             <li><strong>Third-party services:</strong> the contact form is delivered by FormSubmit and the live chat runs on Cloudflare; these process what you send us only when you submit the form or use the chat.</li>
             <li>We don't use advertising or analytics trackers.</li>
         </ul>
 
-        <h2>Your consent</h2>
-        <p>You can review or change your choices whenever you like.</p>
-        <button class="btn" type="button" onclick="if (window.Cookiebot) Cookiebot.renew();">Change cookie settings</button>
-
-        <h2>Cookies on this site</h2>
-        <p>This list is kept up to date automatically by our consent provider, Cookiebot.</p>
+        <h2>What's stored</h2>
+        <p>erics-it.com sets no cookies. When you use the live chat, it saves these items in your browser's local storage:</p>
         <div class="declaration">
-            <script id="CookieDeclaration" src="https://consent.cookiebot.com/69c9acfb-6a26-4475-9741-06ea6ef12f8a/cd.js" type="text/javascript" async></script>
+            <table>
+                <thead><tr><th>Name</th><th>Purpose</th><th>Kept for</th></tr></thead>
+                <tbody>
+                    <tr><td>eitc_cid</td><td>Identifies your chat conversation so it stays connected if you reload or come back.</td><td>Until you clear your browser data</td></tr>
+                    <tr><td>eitc_active</td><td>Notes that you've chatted with us, so a technician's reply still reaches you.</td><td>Until you clear your browser data</td></tr>
+                    <tr><td>eitc_contact</td><td>Remembers that you already left your contact details in the chat.</td><td>Until you clear your browser data</td></tr>
+                </tbody>
+            </table>
         </div>
+        <p style="margin-top:1rem">Because these are strictly necessary for a service you ask for, we don't need to ask for consent. You can delete them any time by clearing your browser's site data for erics-it.com. Fonts are hosted on our own site, and we don't use advertising or analytics trackers.</p>
 
         <h2>Contact</h2>
         <p>Questions about this policy? Email <a href="mailto:support@erics-it.com">support@erics-it.com</a> or call (516) 755-7980.</p>
