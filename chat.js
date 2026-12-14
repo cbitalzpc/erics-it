@@ -83,8 +83,13 @@
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
+  // The chat ID is only created and stored once the visitor opens the chat (strictly necessary for the service they asked for).
   let cid = store.get("eitc_cid");
-  if (!cid || !/^[a-f0-9-]{36}$/.test(cid)) { cid = crypto.randomUUID(); store.set("eitc_cid", cid); }
+  if (cid && !/^[a-f0-9-]{36}$/.test(cid)) cid = null;
+  function ensureCid() {
+    if (!cid) { cid = crypto.randomUUID(); store.set("eitc_cid", cid); }
+    return cid;
+  }
 
   let ws = null, open = false, status = "bot", retry = 0, seen = new Set(), queue = [];
   const typing = document.createElement("div");
@@ -115,7 +120,7 @@
 
   function connect() {
     if (ws && ws.readyState <= 1) return;
-    ws = new WebSocket(`${WS}/ws?role=visitor&cid=${cid}&page=${encodeURIComponent(location.pathname)}`);
+    ws = new WebSocket(`${WS}/ws?role=visitor&cid=${ensureCid()}&page=${encodeURIComponent(location.pathname)}`);
     ws.onopen = () => { retry = 0; while (queue.length) ws.send(queue.shift()); };
     ws.onmessage = (e) => {
       const d = JSON.parse(e.data);
